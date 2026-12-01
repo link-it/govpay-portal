@@ -46,6 +46,7 @@ export interface UserInfo {
   imports: [CommonModule, RouterLink, RouterLinkActive, NgIcon, TranslateModule],
   template: `
     <aside
+      [attr.aria-label]="'Language.Menu.MenuLaterale' | translate"
       class="fixed left-0 top-0 h-screen w-72 z-60 transform transition-transform duration-300 ease-in-out flex flex-col shadow-xl"
       [class.translate-x-0]="isOpen"
       [class.-translate-x-full]="!isOpen"
@@ -147,7 +148,11 @@ export interface UserInfo {
       }
 
       <!-- Navigation -->
-      <nav class="flex-1 overflow-y-auto py-2" [style.--sidebar-menu-hover]="config.theme().sidebar.menuHover">
+      <nav
+        class="flex-1 overflow-y-auto py-2"
+        [attr.aria-label]="'Language.Menu.MenuPortale' | translate"
+        [style.--sidebar-menu-hover]="config.theme().sidebar.menuHover"
+      >
         <ul class="space-y-1 px-3">
           @for (item of filteredMenuItems; track item.link) {
             <li>
@@ -207,9 +212,8 @@ export interface UserInfo {
         </div>
       }
 
-      <!-- Footer con loghi partner -->
+      <!-- Footer con loghi partner: non è il piè di pagina del sito (contentinfo), sta dentro il menu -->
       <div
-        role="contentinfo"
         class="px-4 py-4 border-t"
         [style.background-color]="config.theme().sidebar.footerBackground"
         [style.border-color]="config.theme().sidebar.footerBorder"
@@ -277,7 +281,7 @@ export interface UserInfo {
               <span class="opacity-50">•</span>
             }
             @if (footerConfig()?.showVersion) {
-              <span [title]="versionTooltip" class="opacity-70">{{ displayVersion }}</span>
+              <span [title]="versionTooltip">{{ displayVersion }}</span>
             }
           </div>
         }

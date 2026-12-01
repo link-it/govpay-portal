@@ -35,7 +35,27 @@ import { NgIcon } from '@ng-icons/core';
   ],
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `
-    <div class="relative mb-4">
+    <div class="group/floating relative mb-4">
+      <!-- Floating label - Material style.
+           Sta prima dell'input nel DOM (WCAG 3.3.2): la posizione si regola con :has() sul
+           contenitore (gruppo "floating") invece che con peer-*, che vale solo per i fratelli
+           successivi. A riposo l'etichetta è in alto; scende al posto del testo solo quando il
+           campo è vuoto (placeholder visibile) e non ha il fuoco. -->
+      <label
+        [for]="inputId"
+        class="absolute left-0 top-0 text-xs transition-all duration-200 pointer-events-none
+              group-has-[input:placeholder-shown:not(:focus)]/floating:top-5
+              group-has-[input:placeholder-shown:not(:focus)]/floating:text-base"
+        [class.text-gray-600]="!hasError && !isFocused()"
+        [class.text-primary-500]="!hasError && isFocused()"
+        [class.text-red-500]="hasError"
+      >
+        {{ label }}
+        @if (required) {
+          <span class="text-red-500 ml-0.5">*</span>
+        }
+      </label>
+
       <!-- Input field - Material style with bottom border only -->
       <input
         [type]="currentType()"
@@ -47,7 +67,7 @@ import { NgIcon } from '@ng-icons/core';
         [attr.inputmode]="inputmode"
         [attr.pattern]="pattern"
         [attr.autocomplete]="autocomplete"
-        class="peer w-full px-0 pt-5 pb-2 bg-transparent border-0 border-b-2 transition-colors
+        class="w-full px-0 pt-5 pb-2 bg-transparent border-0 border-b-2 transition-colors
               focus:outline-none focus:ring-0
               placeholder-transparent"
         [class.border-gray-300]="!hasError"
@@ -62,23 +82,6 @@ import { NgIcon } from '@ng-icons/core';
         (blur)="onBlur()"
         (focus)="onFocus()"
       />
-
-      <!-- Floating label - Material style -->
-      <label
-        [for]="inputId"
-        class="absolute left-0 transition-all duration-200 pointer-events-none
-              peer-placeholder-shown:top-5 peer-placeholder-shown:text-base
-              peer-focus:top-0 peer-focus:text-xs
-              peer-[:not(:placeholder-shown)]:top-0 peer-[:not(:placeholder-shown)]:text-xs"
-        [class.text-gray-600]="!hasError && !isFocused()"
-        [class.peer-focus:text-primary-500]="!hasError"
-        [class.text-red-500]="hasError"
-      >
-        {{ label }}
-        @if (required) {
-          <span class="text-red-500 ml-0.5">*</span>
-        }
-      </label>
 
       <!-- Password toggle -->
       @if (type === 'password') {

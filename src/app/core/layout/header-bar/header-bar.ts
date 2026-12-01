@@ -33,8 +33,8 @@ import { DropdownMenuComponent, DropdownMenuItem, DropdownMenuConfig } from '@sh
   standalone: true,
   imports: [CommonModule, RouterLink, RouterLinkActive, NgIcon, TranslateModule, DropdownMenuComponent],
   template: `
-    <!-- Container fisso per tutto l'header -->
-    <div class="fixed top-0 left-0 right-0 z-50">
+    <!-- Container fisso per tutto l'header: un solo landmark banner con la barra del logo e quella principale -->
+    <header class="fixed top-0 left-0 right-0 z-50">
       <!-- Top bar con logo ente -->
       <div
         class="border-b"
@@ -76,7 +76,7 @@ import { DropdownMenuComponent, DropdownMenuItem, DropdownMenuConfig } from '@sh
             </app-dropdown-menu>
           } @else {
             <!-- Singolo dominio: logo statico -->
-            <a routerLink="/" class="flex items-center gap-3" [attr.aria-label]="config.appSubtitle() || config.appName()">
+            <a routerLink="/" class="flex items-center gap-3">
               @if (config.logo().full) {
                 <img
                   [src]="config.logo().full"
@@ -91,8 +91,9 @@ import { DropdownMenuComponent, DropdownMenuItem, DropdownMenuConfig } from '@sh
                   {{ config.logo().fallbackText }}
                 </div>
               }
+              <!-- Il nome del collegamento è il testo visibile; sotto sm è nascosto solo alla vista -->
               @if (config.appSubtitle()) {
-                <div class="hidden sm:block">
+                <div class="sr-only sm:not-sr-only">
                   <div
                     class="text-medium font-semibold"
                     [style.color]="config.theme().topBar.text"
@@ -108,6 +109,8 @@ import { DropdownMenuComponent, DropdownMenuItem, DropdownMenuConfig } from '@sh
                     </div>
                   }
                 </div>
+              } @else {
+                <span class="sr-only">{{ config.appName() }}</span>
               }
             </a>
           }
@@ -141,7 +144,7 @@ import { DropdownMenuComponent, DropdownMenuItem, DropdownMenuConfig } from '@sh
     </div>
 
     <!-- Barra principale -->
-    <header
+    <div
       [class.shadow-sm]="config.theme().header.showShadow !== false"
       [style.background-color]="config.theme().header.background"
       [style.--header-btn-hover]="headerBtnHover()"
@@ -160,13 +163,13 @@ import { DropdownMenuComponent, DropdownMenuItem, DropdownMenuConfig } from '@sh
               <ng-icon name="bootstrapX" class="text-3xl"></ng-icon>
             </button>
 
-            <!-- Titolo dettaglio -->
-            <span
+            <!-- Titolo dettaglio: è il titolo della pagina -->
+            <h1
               class="text-xl font-semibold truncate"
               [style.color]="config.theme().header.text"
             >
               {{ detailTitle }}
-            </span>
+            </h1>
           } @else {
             <!-- Menu hamburger -->
             @if (showMenuButton) {
@@ -281,7 +284,7 @@ import { DropdownMenuComponent, DropdownMenuItem, DropdownMenuConfig } from '@sh
           class="border-t"
           [style.border-color]="config.theme().header.border"
         >
-          <nav class="flex justify-center">
+          <nav class="flex justify-center" [attr.aria-label]="'Language.Header.NavigazionePrincipale' | translate">
             <a
               routerLink="/pagamento-servizio"
               routerLinkActive="active-tab"
@@ -311,8 +314,8 @@ import { DropdownMenuComponent, DropdownMenuItem, DropdownMenuConfig } from '@sh
           </nav>
         </div>
       }
-      </header>
-    </div>
+      </div>
+    </header>
 
     <!-- Spacer per compensare l'header fisso -->
     <div [class]="detailMode ? 'h-30' : 'h-39'"></div>

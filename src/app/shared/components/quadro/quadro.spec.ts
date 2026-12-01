@@ -91,7 +91,7 @@ describe('QuadroComponent', () => {
       fixture.componentRef.setInput('titolo', 'Test Title');
       fixture.detectChanges();
 
-      const titleElement = fixture.nativeElement.querySelector('p');
+      const titleElement = fixture.nativeElement.querySelector('[title]');
       expect(titleElement?.textContent).toContain('Test Title');
     });
 
@@ -99,7 +99,7 @@ describe('QuadroComponent', () => {
       fixture.componentRef.setInput('titolo', 'My Quadro');
       fixture.detectChanges();
 
-      const titleElement = fixture.nativeElement.querySelector('p');
+      const titleElement = fixture.nativeElement.querySelector('[title]');
       expect(titleElement?.getAttribute('title')).toBe('My Quadro');
     });
   });
@@ -209,11 +209,14 @@ describe('QuadroComponent', () => {
   });
 
   describe('accessibility', () => {
-    it('should have role="button" on card', () => {
+    it('should be a native button, reachable by keyboard and named by its title', () => {
+      fixture.componentRef.setInput('titolo', 'Concessioni');
       fixture.detectChanges();
 
-      const card = fixture.nativeElement.querySelector('.quadro-card');
-      expect(card.getAttribute('role')).toBe('button');
+      const card: HTMLElement = fixture.nativeElement.querySelector('.quadro-card');
+      expect(card.tagName).toBe('BUTTON');
+      expect(card.getAttribute('type')).toBe('button');
+      expect(card.textContent?.trim()).toBe('Concessioni');
     });
 
     it('should have cursor-pointer class', () => {
