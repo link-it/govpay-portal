@@ -45,8 +45,11 @@ export interface UserInfo {
   standalone: true,
   imports: [CommonModule, RouterLink, RouterLinkActive, NgIcon, TranslateModule],
   template: `
+    <!-- Da chiuso il menu è solo spostato fuori dallo schermo: inert lo toglie dal percorso
+         col Tab e dai lettori di schermo, che altrimenti lo raggiungerebbero (WCAG 2.4.3, 2.4.7) -->
     <aside
       [attr.aria-label]="'Language.Menu.MenuLaterale' | translate"
+      [attr.inert]="isOpen ? null : ''"
       class="fixed left-0 top-0 h-screen w-72 z-60 transform transition-transform duration-300 ease-in-out flex flex-col shadow-xl"
       [class.translate-x-0]="isOpen"
       [class.-translate-x-full]="!isOpen"

@@ -35,7 +35,10 @@ import {
   SimpleChanges,
   inject,
   ChangeDetectionStrategy,
-  ViewChild
+  ViewChild,
+  ElementRef,
+  DestroyRef,
+  afterNextRender
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DateAdapter } from '@angular/material/core';
@@ -183,6 +186,37 @@ export function collectConditionalFields(node: unknown): { key: string; conditio
 }
 
 /**
+ * Toglie dagli aria-describedby sotto `root` gli id che non esistono nel documento.
+ *
+ * I widget di @ajsf/material (22.x) mettono su ogni controllo
+ * `aria-describedby="control<N>Status"`, ma nel framework Material nessun elemento ha
+ * quell'id: il riferimento rotto è un errore WCAG 4.1.2 (IBM Equal Access aria_id_unique).
+ * Gli id esistenti, come quelli dei suggerimenti e degli errori di Material, restano;
+ * se non ne resta nessuno l'attributo si toglie.
+ *
+ * Restituisce il numero di elementi corretti.
+ */
+export function dropMissingDescribedBy(root: ParentNode, doc: Document = document): number {
+  let corretti = 0;
+  const elementi = [
+    ...(root instanceof Element && root.hasAttribute('aria-describedby') ? [root] : []),
+    ...Array.from(root.querySelectorAll('[aria-describedby]')),
+  ];
+  for (const el of elementi) {
+    const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
+    const validi = ids.filter(id => doc.getElementById(id));
+    if (validi.length === ids.length) continue;
+    if (validi.length) {
+      el.setAttribute('aria-describedby', validi.join(' '));
+    } else {
+      el.removeAttribute('aria-describedby');
+    }
+    corretti++;
+  }
+  return corretti;
+}
+
+/**
  * Struttura dello schema JSON Schema per il form
  */
 export interface JsonSchemaFormSchema {
@@ -243,6 +277,23 @@ export interface JsonSchemaFormDefinition {
 export class JsonSchemaFormComponent implements OnChanges {
   private readonly dateAdapter = inject(DateAdapter);
   private readonly translate = inject(TranslateService);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+
+  constructor() {
+    // I campi si creano e ricreano con il form (cambio di servizio, lingua, condizioni):
+    // ogni volta che compaiono controlli o cambia un aria-describedby si correggono i
+    // riferimenti rotti di @ajsf (vedi dropMissingDescribedBy). Le correzioni generano a
+    // loro volta una mutazione, che al secondo passaggio non trova più niente da fare.
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      const root = this.host.nativeElement;
+      dropMissingDescribedBy(root);
+      const observer = new MutationObserver(() => dropMissingDescribedBy(root));
+      observer.observe(root, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-describedby'] });
+      destroyRef.onDestroy(() => observer.disconnect());
+    });
+  }
+
   /**
    * Definizione completa del form (contiene schema, layout, data)
    */
