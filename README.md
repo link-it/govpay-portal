@@ -239,7 +239,7 @@ Per un govpay-portal-api locale, che risponde alla radice, il prefisso va rimoss
 
 Il contenuto di `dist/govpay-portal/browser/` si pubblica su qualsiasi web server, con due accorgimenti:
 
-- le rotte dell'app vanno risolte su `index.html` (in nginx `try_files $uri $uri/ /index.html`);
+- le rotte dell'app vanno risolte su `index.html` (in nginx `try_files $uri $uri/ /index.html`), ma un file mancante sotto `assets/` deve rispondere 404 (in nginx `location /assets/ { try_files $uri =404; }`): gli override per ente sono facoltativi e un `index.html` al loro posto viene scartato con un avviso in console;
 - se il portale non sta alla radice del sito, il `<base href>` di `index.html` va impostato sul suo path (es. `/portale/`).
 
 ## Esecuzione con Docker

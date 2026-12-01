@@ -429,11 +429,20 @@ export class ConfigService {
 
   /**
    * Carica un file JSON opzionale. Restituisce null se il file non esiste (404).
+   *
+   * Restituisce null anche se la risposta è riuscita ma non è JSON: molti server rispondono
+   * con index.html e stato 200 a qualunque percorso inesistente (ripiego delle single page
+   * application). Senza questo controllo l'errore di parsing farebbe ripiegare load() sui
+   * valori predefiniti per tutta la configurazione, non solo per l'override mancante.
    */
   private loadOptionalJson<T>(url: string) {
     return this.http.get<T>(url).pipe(
       catchError((err: HttpErrorResponse) => {
         if (err.status === 404 || err.status === 0) {
+          return of(null);
+        }
+        if (err.status >= 200 && err.status < 300) {
+          this.logger.warn(`[ConfigService] ${url} non contiene JSON valido: override ignorato`);
           return of(null);
         }
         throw err;
