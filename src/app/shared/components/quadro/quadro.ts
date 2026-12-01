@@ -27,8 +27,10 @@ import { ConfigService } from '@core/config';
   standalone: true,
   imports: [CommonModule, NgIcon],
   template: `
-    <div
-      class="overflow-hidden cursor-pointer transition-all duration-200 quadro-card"
+    <!-- Pulsante nativo: raggiungibile col Tab e attivabile con Invio e Spazio; il nome è il titolo -->
+    <button
+      type="button"
+      class="block w-full text-left overflow-hidden cursor-pointer transition-all duration-200 quadro-card"
       [style.background-color]="boxes().background"
       [style.border]="'1px solid ' + boxes().border"
       [style.border-radius]="boxes().cardBorderRadius"
@@ -36,19 +38,18 @@ import { ConfigService } from '@core/config';
       [style.--hover-shadow]="boxes().hoverShadow"
       [class.hover-border]="boxes().hoverType === 'border'"
       [class.hover-shadow]="boxes().hoverType === 'shadow'"
-      role="button"
       (click)="cardSelect.emit(source)"
     >
       <!-- Immagine di sfondo -->
       @if (showImage()) {
-        <div
-          class="w-full aspect-square bg-cover bg-center bg-no-repeat"
+        <span
+          class="block w-full aspect-square bg-cover bg-center bg-no-repeat"
           [style.background-image]="'url(' + imageSrc + ')'"
           [style.background-color]="backgroundColor"
-        ></div>
+        ></span>
       } @else {
         <!-- Quadro con colore e icona -->
-        <div
+        <span
           class="w-full aspect-square flex items-center justify-center"
           [style.background-color]="backgroundColor"
         >
@@ -59,19 +60,19 @@ import { ConfigService } from '@core/config';
               [style.color]="textColor || '#ffffff'"
             ></ng-icon>
           }
-        </div>
+        </span>
       }
 
       <!-- Titolo su sfondo configurabile -->
-      <div class="px-4 py-3" [style.background-color]="boxes().cardTitleBackground">
-        <p
-          class="text-xl/10 md:text-2xl/10 text-gray-900 leading-tight m-0"
+      <span class="block px-4 py-3" [style.background-color]="boxes().cardTitleBackground">
+        <span
+          class="block text-xl/10 md:text-2xl/10 text-gray-900 leading-tight m-0"
           [attr.title]="titolo"
         >
           {{ titolo }}
-        </p>
-      </div>
-    </div>
+        </span>
+      </span>
+    </button>
   `,
   changeDetection: ChangeDetectionStrategy.Eager,
   styles: [`
