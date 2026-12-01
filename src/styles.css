@@ -869,9 +869,20 @@ json-schema-form *:not(.mdc-checkbox):not(.mdc-checkbox__background):not(.mdc-ch
   background-color: transparent !important;
 }
 
-.mdc-line-ripple::before,
-.mdc-line-ripple::after {
+/* Riga sotto i campi Material. A riposo: grigia, 1px (::before).
+   Con il fuoco (WCAG 2.4.7): 2px nel colore primario del portale, come floating-input. La disegna il
+   contenitore del controllo (.mat-mdc-form-field-flex, due livelli sopra input e mat-select) e non
+   .mdc-line-ripple::after, che resta solo per gli errori con il colore di Material. */
+.mdc-line-ripple::before {
   border-bottom-color: rgba(0, 0, 0, 0.42) !important;
+}
+
+.mat-mdc-form-field:not(.mat-form-field-invalid) .mdc-line-ripple::after {
+  border-bottom-color: transparent !important;
+}
+
+.mat-mdc-form-field.mat-focused:not(.mat-form-field-invalid) .mat-mdc-form-field-flex {
+  box-shadow: inset 0 -2px 0 0 var(--btn-primary-bg, #0066cc);
 }
 
 /* Remove filled background */
