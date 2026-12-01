@@ -106,6 +106,11 @@ if [ "${BASE_PATH}" != "/" ]; then
         alias ${GOVPAY_PORTAL_HOME}/;
         try_files \$uri \$uri/ ${BASE_PATH}index.html;
     }
+
+    location ${BASE_PATH}assets/ {
+        alias ${GOVPAY_PORTAL_HOME}/assets/;
+        try_files \$uri =404;
+    }
 EOF
 )
 fi
@@ -281,6 +286,14 @@ server {
 
     location / {
         try_files \$uri \$uri/ /index.html;
+    }
+
+    # Sotto assets/ un file mancante risponde 404, non index.html: gli override
+    # per ente (assets/config/overrides/<id_ec>/) sono facoltativi e il portale
+    # li considera assenti solo così. Il ripiego su index.html serve solo alle
+    # rotte dell'applicazione.
+    location /assets/ {
+        try_files \$uri =404;
     }
 ${BASE_LOCATION_BLOCK}${API_PROXY_BLOCK}
     access_log ${GOVPAY_PORTAL_LOGDIR}/access.log;
