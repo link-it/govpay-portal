@@ -3,7 +3,8 @@
     "Header": {
       "Titolo": "Payment Portal",
       "ApriMenu": "Open menu",
-      "Carrello": "Cart"
+      "Carrello": "Cart",
+      "NavigazionePrincipale": "Main navigation"
     },
     "Menu": {
       "PagaServizio": "PAY A SERVICE",
@@ -13,7 +14,9 @@
       "PosizioneDebitoria": "Debt Position",
       "ArchivioPagamenti": "Payment Archive",
       "Riepilogo": "Debt Position",
-      "Archivio": "Payment Archive"
+      "Archivio": "Payment Archive",
+      "MenuLaterale": "Side menu",
+      "MenuPortale": "Portal menu"
     },
     "Common": {
       "Conferma": "Confirm",

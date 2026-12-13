@@ -186,7 +186,7 @@ interface ServizioConfig {
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" [class.mt-8]="!config.ui().layout.showToggleLayout">
               @for (servizio of serviziFiltratiFlatList(); track servizio.id) {
                 <div
-                  class="flex flex-col cursor-pointer transition-all service-box overflow-hidden min-h-48"
+                  class="relative flex flex-col transition-all service-box overflow-hidden min-h-48"
                   [style.background-color]="config.theme().boxes.itemBackground"
                   [style.border]="'1px solid ' + config.theme().boxes.border"
                   [style.border-radius]="config.theme().boxes.groupBorderRadius || config.theme().boxes.cardBorderRadius"
@@ -195,7 +195,6 @@ interface ServizioConfig {
                   [style.--hover-shadow]="config.theme().boxes.hoverShadow"
                   [class.hover-border]="config.theme().boxes.hoverType === 'border'"
                   [class.hover-shadow]="config.theme().boxes.hoverType === 'shadow'"
-                  (click)="onServizioSelectFromSearch(servizio)"
                 >
                   <!-- Header con icona e gruppo -->
                   <div class="px-4 pt-4 pb-2 flex items-center gap-2">
@@ -214,7 +213,11 @@ interface ServizioConfig {
                   <div class="flex-1"></div>
                   <!-- Nome servizio -->
                   <div class="px-4 pb-2">
-                    <h4 class="text-lg font-semibold leading-snug">{{ servizioLabel(servizio) }}</h4>
+                    <h2 class="text-lg font-semibold leading-snug"><button
+                      type="button"
+                      class="text-left cursor-pointer after:absolute after:inset-0 after:z-1 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-primary-500"
+                      (click)="onServizioSelectFromSearch(servizio)"
+                    >{{ servizioLabel(servizio) }}</button></h2>
                   </div>
                   <!-- Short description -->
                   @if (servizio.shortDescription) {
@@ -234,15 +237,18 @@ interface ServizioConfig {
             >
               @for (servizio of serviziFiltratiFlatList(); track servizio.id) {
                 <div
-                  class="px-4 py-4 cursor-pointer transition-colors service-item overflow-hidden"
+                  class="relative px-4 py-4 transition-colors service-item overflow-hidden"
                   [style.background-color]="config.theme().boxes.itemBackground"
                   [style.border]="'1px solid ' + config.theme().boxes.border"
                   [style.border-radius]="config.theme().boxes.itemBorderRadius"
                   [style.color]="contentTextColor()"
                   [style.--hover-bg]="config.theme().content.cardHover"
-                  (click)="onServizioSelectFromSearch(servizio)"
                 >
-                  <h4 class="font-medium mb-1">{{ servizioLabel(servizio) | uppercase }}</h4>
+                  <h2 class="font-medium mb-1"><button
+                      type="button"
+                      class="text-left cursor-pointer after:absolute after:inset-0 after:z-1 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-primary-500"
+                      (click)="onServizioSelectFromSearch(servizio)"
+                    >{{ servizioLabel(servizio) | uppercase }}</button></h2>
                   @if (servizio.dipartimento) {
                     <p class="text-sm opacity-70">{{ servizio.dipartimento }}</p>
                   }
@@ -308,7 +314,7 @@ interface ServizioConfig {
                       <ng-icon [name]="gruppo.categoria.icona" class="text-lg"></ng-icon>
                     </div>
                   }
-                  <span class="font-medium" [style.color]="contentTextColor()">{{ gruppo.categoria.nome }}</span>
+                  <h2 class="font-medium" [style.color]="contentTextColor()">{{ gruppo.categoria.nome }}</h2>
                 </div>
 
                 <!-- Lista servizi della categoria -->
@@ -319,14 +325,17 @@ interface ServizioConfig {
                 >
                   @for (servizio of gruppo.servizi; track servizio.id) {
                     <div
-                      class="px-4 py-4 cursor-pointer transition-colors service-item"
+                      class="relative px-4 py-4 transition-colors service-item"
                       [style.background-color]="config.theme().boxes.itemBackground"
                       [style.border-radius]="config.theme().boxes.itemBorderRadius"
                       [style.color]="contentTextColor()"
                       [style.--hover-bg]="config.theme().content.cardHover"
-                      (click)="onServizioSelectFromSearch(servizio)"
                     >
-                      <h4 class="font-medium mb-1">{{ servizioLabel(servizio) | uppercase }}</h4>
+                      <h3 class="font-medium mb-1"><button
+                          type="button"
+                          class="text-left cursor-pointer after:absolute after:inset-0 after:z-1 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-primary-500"
+                          (click)="onServizioSelectFromSearch(servizio)"
+                        >{{ servizioLabel(servizio) | uppercase }}</button></h3>
                       @if (servizio.dipartimento) {
                         <p class="text-sm opacity-70">{{ servizio.dipartimento }}</p>
                       }
@@ -434,7 +443,7 @@ interface ServizioConfig {
         </div>
 
         <!-- Contatore servizi -->
-        <pay-title-deco [text]="serviziPresentiLabel()"></pay-title-deco>
+        <pay-title-deco [text]="serviziPresentiLabel()" [level]="2"></pay-title-deco>
 
         <!-- Barra di ricerca servizi -->
         <app-floating-input
@@ -476,7 +485,7 @@ interface ServizioConfig {
                     <ng-icon [name]="gruppo.categoria.icona" class="text-lg"></ng-icon>
                   </div>
                 }
-                <span class="font-medium" [style.color]="contentTextColor()">{{ gruppo.categoria.nome }}</span>
+                <h3 class="font-medium" [style.color]="contentTextColor()">{{ gruppo.categoria.nome }}</h3>
               </div>
 
               <!-- Lista servizi della categoria -->
@@ -487,14 +496,17 @@ interface ServizioConfig {
               >
                 @for (servizio of gruppo.servizi; track servizio.id) {
                   <div
-                    class="px-4 py-4 cursor-pointer transition-colors service-item"
+                    class="relative px-4 py-4 transition-colors service-item"
                     [style.background-color]="config.theme().boxes.itemBackground"
                     [style.border-radius]="config.theme().boxes.itemBorderRadius"
                     [style.color]="contentTextColor()"
                     [style.--hover-bg]="config.theme().content.cardHover"
-                    (click)="onServizioSelect(servizio)"
                   >
-                    <h4 class="font-medium mb-1">{{ servizioLabel(servizio) | uppercase }}</h4>
+                    <h4 class="font-medium mb-1"><button
+                        type="button"
+                        class="text-left cursor-pointer after:absolute after:inset-0 after:z-1 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-primary-500"
+                        (click)="onServizioSelect(servizio)"
+                      >{{ servizioLabel(servizio) | uppercase }}</button></h4>
                     @if (servizio.dipartimento) {
                       <p class="text-sm opacity-70">{{ servizio.dipartimento }}</p>
                     }

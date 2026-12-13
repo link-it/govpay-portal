@@ -130,7 +130,7 @@ interface ServizioState {
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <!-- Colonna sinistra: Informazioni sul servizio -->
           <div class="space-y-6">
-            <pay-title-deco variant="line" class="mb-6!">
+            <pay-title-deco variant="line" [level]="2" class="mb-6!">
               {{ 'Language.Servizio.Informazioni' | translate }}
             </pay-title-deco>
 
@@ -221,7 +221,7 @@ interface ServizioState {
 
           <!-- Colonna destra: Dati necessari al pagamento -->
           <div class="space-y-6">
-            <pay-title-deco variant="line" class="mb-6!">
+            <pay-title-deco variant="line" [level]="2" class="mb-6!">
               {{ 'Language.Servizio.DatiPagamento' | translate }}
             </pay-title-deco>
 

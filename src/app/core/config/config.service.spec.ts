@@ -223,6 +223,28 @@ describe('ConfigService', () => {
       expect(service.error()).toBeNull();
     });
 
+    it('usa la configurazione base quando il server risponde HTML al posto degli override', async () => {
+      // nginx con `try_files ... /index.html` risponde 200 e index.html ai file mancanti:
+      // HttpClient fallisce il parsing del JSON con un HttpErrorResponse di stato 200.
+      withTenant('80012000827');
+      const loadPromise = service.load();
+
+      flushConfigRequests();
+      await new Promise(resolve => setTimeout(resolve, 0));
+      const html = { status: 200, statusText: 'OK' };
+      httpMock.expectOne(`${OVERRIDE_BASE}/app-config.json`).error(new ProgressEvent('error'), html);
+      httpMock.expectOne(`${OVERRIDE_BASE}/theme.json`).error(new ProgressEvent('error'), html);
+      httpMock.expectOne(`${OVERRIDE_BASE}/domini.json`).flush({
+        domini: [{ value: '80012000827', label: 'Comune Override', logo: '', altText: '', href: '' }],
+      });
+      await loadPromise;
+
+      expect(service.appName()).toBe('Test Portal');
+      expect(service.error()).toBeNull();
+      // gli override validi si applicano comunque
+      expect(service.domini().map(d => d.label)).toEqual(['Comune Override']);
+    });
+
     it('auto-seleziona il dominio quando id_ec corrisponde a un dominio in lista', async () => {
       withTenant('80012000827');
       const loadPromise = service.load();

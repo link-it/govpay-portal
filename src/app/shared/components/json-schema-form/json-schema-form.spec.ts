@@ -29,7 +29,8 @@ import {
   JsonSchemaFormDefinition,
   JsonSchemaFormSchema,
   compileCondition,
-  compileLayoutConditions
+  compileLayoutConditions,
+  dropMissingDescribedBy
 } from './json-schema-form';
 
 describe('JsonSchemaFormComponent Types', () => {
@@ -278,5 +279,34 @@ describe('Condizioni functionBody del layout (compatibilità con ng-formworks)',
     expect(compilato[2].items[0].condition({})).toBe(false);
     expect(compilato[3].condition).toBe('model.tipo');
     expect(compilato[0]).toEqual({ key: 'tipo' });
+  });
+});
+
+describe('dropMissingDescribedBy', () => {
+  let root: HTMLElement;
+
+  beforeEach(() => {
+    root = document.createElement('div');
+    document.body.appendChild(root);
+  });
+
+  afterEach(() => root.remove());
+
+  it('toglie l attributo se nessun id esiste (aria-describedby di @ajsf/material)', () => {
+    root.innerHTML = '<input id="control8" aria-describedby="control8Status">';
+    expect(dropMissingDescribedBy(root)).toBe(1);
+    expect(root.querySelector('input')!.hasAttribute('aria-describedby')).toBe(false);
+  });
+
+  it('tiene gli id esistenti, come quelli degli errori di Material', () => {
+    root.innerHTML = '<input aria-describedby="control8Status mat-mdc-error-0"><div id="mat-mdc-error-0">Campo obbligatorio</div>';
+    dropMissingDescribedBy(root);
+    expect(root.querySelector('input')!.getAttribute('aria-describedby')).toBe('mat-mdc-error-0');
+  });
+
+  it('non tocca i riferimenti validi', () => {
+    root.innerHTML = '<input aria-describedby="hint"><span id="hint">Suggerimento</span>';
+    expect(dropMissingDescribedBy(root)).toBe(0);
+    expect(root.querySelector('input')!.getAttribute('aria-describedby')).toBe('hint');
   });
 });
