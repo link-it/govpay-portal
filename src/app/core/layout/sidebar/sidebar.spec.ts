@@ -150,6 +150,16 @@ describe('SidebarComponent', () => {
       const aside = fixture.nativeElement.querySelector('aside');
       expect(aside.classList.contains('translate-x-0')).toBe(true);
     });
+
+    it('is inert when closed, so Tab and screen readers do not reach it', () => {
+      fixture.componentRef.setInput('isOpen', false);
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('aside').hasAttribute('inert')).toBe(true);
+
+      fixture.componentRef.setInput('isOpen', true);
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('aside').hasAttribute('inert')).toBe(false);
+    });
   });
 
   describe('menu items', () => {

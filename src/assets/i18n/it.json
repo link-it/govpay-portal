@@ -3,7 +3,8 @@
     "Header": {
       "Titolo": "Portale Pagamenti",
       "ApriMenu": "Apri menu",
-      "Carrello": "Carrello"
+      "Carrello": "Carrello",
+      "NavigazionePrincipale": "Navigazione principale"
     },
     "Menu": {
       "PagaServizio": "PAGA UN SERVIZIO",
@@ -13,7 +14,9 @@
       "PosizioneDebitoria": "Posizione Debitoria",
       "ArchivioPagamenti": "Archivio Pagamenti",
       "Riepilogo": "Posizione Debitoria",
-      "Archivio": "Archivio Pagamenti"
+      "Archivio": "Archivio Pagamenti",
+      "MenuLaterale": "Menu laterale",
+      "MenuPortale": "Menu del portale"
     },
     "Common": {
       "Conferma": "Conferma",
