@@ -62,7 +62,7 @@
     "tslib": "^2.3.0"
   },
   "devDependencies": {
-    "@angular/build": "~22.2.7",
+    "@angular/build": "~22.3.2",
     "@angular/cli": "~22.2.7",
     "@angular/compiler-cli": "~22.2.6",
     "@ngx-formly/schematics": "^7.0.1",
