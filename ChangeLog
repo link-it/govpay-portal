@@ -1,3 +1,109 @@
+2026-12-17  Link.it <govpay@link.it>
+
+  * GovPay Portal v5.3.0
+
+  Note per l'aggiornamento
+
+  - L'immagine Docker applica di default la Content-Security-Policy
+    (`GOVPAY_PORTAL_CSP_MODE=enforce`) e `X-Frame-Options: DENY`. Le
+    origini delle chiavi `baseUrl` di `app-config.json`, del checkout
+    pagoPA e di reCAPTCHA sono aggiunte in automatico; altre origini
+    esterne vanno indicate in `GOVPAY_PORTAL_CSP_ORIGINS`. Per un primo
+    avvio senza blocchi si può usare `GOVPAY_PORTAL_CSP_MODE=report-only`;
+    le installazioni che incorporano il portale in un frame devono
+    impostare `GOVPAY_PORTAL_FRAME_OPTIONS=SAMEORIGIN` oppure `off`.
+  - Le installazioni senza Docker devono rispondere 404 ai file
+    mancanti sotto `assets/` (non `index.html`), applicare gli header di
+    sicurezza e togliere gli header `X-SPID-*` che non arrivano dal
+    proxy SPID/CIE: il README descrive la configurazione, con esempi per
+    nginx e Apache httpd.
+  - La compilazione richiede Node 24 (`.nvmrc`, 24.22.2).
+
+  Nuove funzionalità
+
+  - Header di sicurezza nell'immagine Docker (Issue #189):
+    Content-Security-Policy generata a ogni avvio, con l'hash dello
+    script inline di `index.html` e le origini ricavate dalla
+    configurazione; `X-Frame-Options`, `X-Content-Type-Options`,
+    `Referrer-Policy` e versione di nginx non dichiarata. Nuove
+    variabili `GOVPAY_PORTAL_CSP_MODE` (enforce, report-only, off),
+    `GOVPAY_PORTAL_CSP_ORIGINS`, `GOVPAY_PORTAL_CSP` (policy intera, con
+    i segnaposto `{SCRIPT_HASHES}`, `{ORIGINS}`, `{RECAPTCHA_SCRIPT}` e
+    `{RECAPTCHA_FRAME}`) e `GOVPAY_PORTAL_FRAME_OPTIONS`. Valori non
+    validi fermano l'avvio e la policy effettiva è scritta nel log.
+  - README: installazione su un web server senza Docker, con la
+    configurazione equivalente a quella dell'immagine.
+
+  Modifiche di comportamento
+
+  - Angular aggiornato alla 22.2, TypeScript 6.0, Node 24. I form dei
+    tipi pendenza "angular2-json-schema-form" passano da ng-formworks,
+    che non ha una versione per Angular 22, a @ajsf 22.6.0, senza
+    cambiare il formato delle definizioni: condizioni del layout, campi
+    nascosti svuotati, default dello schema e messaggi di validazione si
+    comportano come prima (confronto automatico su 116 scenari delle
+    definizioni del mock). Bundle iniziale da 465,7 a 397,3 kB compressi.
+  - Carrello (Issue #189): in localStorage si salvano solo i campi
+    necessari a carrello, checkout ed esito, senza i dati del debitore
+    (codice fiscale e anagrafica) che restavano nel browser anche dopo
+    la chiusura. Un carrello salvato da una versione precedente viene
+    ripulito al caricamento, senza perdere gli elementi.
+  - Le rotte di prova `test-survey` e `test-jsonform` sono registrate
+    solo nelle build di sviluppo.
+
+  Bug fix
+
+  - Override per ente facoltativi con l'immagine Docker (Issue #200):
+    con `?id_ec` di un ente senza cartella
+    `assets/config/overrides/<ente>/` nginx rispondeva `index.html` al
+    posto del 404 e il portale ripiegava sui valori predefiniti per
+    tutta la configurazione. Ora un file mancante sotto `assets/`
+    risponde 404, anche con `GOVPAY_PORTAL_BASE_PATH`, e il portale
+    tratta come assente anche una risposta che non è JSON.
+  - Entrypoint: con `GOVPAY_API_BACKEND_PATH=/` il riepilogo scriveva
+    "Path upstream: //"; `docker/Dockerfile` etichettava come 5.1.0 le
+    immagini costruite senza `--build-arg`.
+
+  Accessibilità
+
+  - Layout comune ed elenco dei servizi (Issue #199): un solo
+    `<header>`, nomi distinti per navigazione principale e menu
+    laterale, nome del logo dal testo visibile, contrasto della
+    versione, `<h1>` in ogni pagina e titoli in ordine, etichetta prima
+    del campo di ricerca, card di categorie e servizi raggiungibili da
+    tastiera.
+  - Form del dettaglio servizio: fuoco visibile sui campi, rimossi gli
+    `aria-describedby` verso elementi inesistenti generati da @ajsf;
+    menu laterale chiuso non più raggiungibile col Tab.
+  - Messaggi di catalogo vuoto come `<h2>` (Issue #205).
+  - Contrasto AA di etichette, suggerimenti e testo secondario dei campi
+    e del dettaglio servizio, nomi accessibili dei pulsanti dei campi e
+    dei loghi.
+  - Scansione gov-a11y della pipeline (pagamento servizio, bollettino,
+    carrello): da 12 segnalazioni axe moderate e 17 violazioni IBM
+    Equal Access a una sola segnalazione moderate, corretta con la
+    Issue #205, e 0 violazioni; gate superato.
+
+  Sicurezza e dipendenze
+
+  - Aggiornamenti segnalati da audit e Dependabot: @angular/router
+    (GHSA-ff3f-86qr-9cv3), fast-uri 3.1.9, undici 7.30.1, ip-address,
+    brace-expansion, source-map-js, body-parser, qs; survey-core e
+    survey-angular-ui ^2.5.30.
+  - Dipendenze di sviluppo: vite 8.3.8 con un override, perché
+    @angular/build 22.2 fissa la 8.3.5 (esecuzione di codice remoto dal
+    server di sviluppo esposto in rete), css-what 8.1.0, ws 8.23.3;
+    vitest 4.1.12.
+
+  Build e CI/CD
+
+  - Scansione dell'immagine Docker con Trivy e Grype prima della
+    pubblicazione (Issue #180): gate su vulnerabilità CRITICAL e HIGH
+    con correzione disponibile; SBOM dell'immagine su Dependency-Track.
+  - Pipeline attiva anche sui rami di linea 3.10.x e 3.11.x.
+  - Ripristinato il file LICENSE con il testo della GPLv3; README
+    allineato al modello comune dei progetti GovPay.
+
 2026-11-19  Giuliano Pintori <pintori@link.it>
 
   * [Release] Ramo 3.10.x: versione 5.3.0
