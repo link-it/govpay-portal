@@ -266,9 +266,9 @@ interface ServizioConfig {
               <div class="w-16 h-16 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center">
                 <ng-icon name="bootstrapSearch" class="text-3xl text-gray-400"></ng-icon>
               </div>
-              <h3 class="text-lg font-medium text-gray-900 mb-2">
+              <h2 class="text-lg font-medium text-gray-900 mb-2">
                 {{ 'Language.Servizio.NessunServizioTrovato' | translate }}
-              </h3>
+              </h2>
               <p class="text-gray-500">
                 {{ 'Language.Servizio.ModificaRicerca' | translate }}
               </p>
@@ -362,9 +362,9 @@ interface ServizioConfig {
                 <div class="w-16 h-16 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center">
                   <ng-icon name="bootstrapSearch" class="text-3xl text-gray-400"></ng-icon>
                 </div>
-                <h3 class="text-lg font-medium text-gray-900 mb-2">
+                <h2 class="text-lg font-medium text-gray-900 mb-2">
                   {{ 'Language.Servizio.NessunServizioTrovato' | translate }}
-                </h3>
+                </h2>
                 <p class="text-gray-500">
                   {{ 'Language.Servizio.ModificaRicerca' | translate }}
                 </p>
@@ -417,9 +417,9 @@ interface ServizioConfig {
               <div class="w-16 h-16 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center">
                 <ng-icon name="bootstrapSearch" class="text-3xl text-gray-400"></ng-icon>
               </div>
-              <h3 class="text-lg font-medium text-gray-900 mb-2">
+              <h2 class="text-lg font-medium text-gray-900 mb-2">
                 {{ 'Language.Servizio.NessunRisultato' | translate }}
-              </h3>
+              </h2>
               <p class="text-gray-500">
                 {{ 'Language.Servizio.ModificaRicerca' | translate }}
               </p>
