@@ -3,7 +3,7 @@
  *
  * FILE AUTO-GENERATO - NON MODIFICARE MANUALMENTE
  * Generato da: scripts/generate-version.js
- * Data generazione: 2026-09-10T11:39:15.171Z
+ * Data generazione: 2026-12-17T17:14:06.264Z
  */
 
 export interface VersionInfo {
@@ -18,14 +18,14 @@ export interface VersionInfo {
 }
 
 export const VERSION: VersionInfo = {
-  version: '5.2.3',
-  gitHash: '5c201a3',
-  gitHashFull: '5c201a35f85d4c31b1bddc64fe7c1a9994fedb5c',
-  gitBranch: '5.x.x',
-  gitTag: '5.2.1',
+  version: '5.3.0',
+  gitHash: 'f09e2b2',
+  gitHashFull: 'f09e2b2a78e4fa4477c59b4df2153d7bc0b15cf3',
+  gitBranch: 'release/5.3.0',
+  gitTag: '5.2.2',
   gitDirty: true,
-  buildDate: '2026-09-10T11:39:15.171Z',
-  buildTimestamp: 1789040355172
+  buildDate: '2026-12-17T17:14:06.264Z',
+  buildTimestamp: 1797527646265
 };
 
 /**
